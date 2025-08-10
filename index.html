@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 Blockchain Evidence Storage System</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+</head>
+<body>
+    <!-- Animated Particles Background -->
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <!-- Beautiful Header with Glassmorphism -->
+        <header class="header glass-card">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🔐</div>
+                    <div class="logo-text">
+                        <h1>Blockchain Evidence Storage</h1>
+                        <p>Kathmandu Valley Cybercrime Investigation Unit</p>
+                    </div>
+                </div>
+                
+                <div class="user-info" id="user-info">
+                    <div class="user-avatar" id="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <h3 id="user-name">Loading...</h3>
+                        <p id="user-role">...</p>
+                        <div class="status-indicator">
+                            <div class="status-dot"></div>
+                            <span>System Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Animated Navigation -->
+        <nav class="nav">
+            <button class="nav-btn active" data-tab="upload" id="upload-tab">
+                <i class="fas fa-cloud-upload-alt"></i>
+                Upload Evidence
+            </button>
+            <button class="nav-btn" data-tab="cases" id="cases-tab">
+                <i class="fas fa-folder-open"></i>
+                Case Management
+            </button>
+            <button class="nav-btn" data-tab="evidence" id="evidence-tab">
+                <i class="fas fa-file-alt"></i>
+                Evidence Manager
+            </button>
+            <button class="nav-btn" data-tab="audit" id="audit-tab">
+                <i class="fas fa-clipboard-list"></i>
+                Audit Logs
+            </button>
+            <button class="nav-btn" data-tab="security" id="security-tab">
+                <i class="fas fa-shield-alt"></i>
+                Security Monitor
+            </button>
+            <button class="nav-btn" data-tab="analytics" id="analytics-tab">
+                <i class="fas fa-chart-line"></i>
+                Analytics
+            </button>
+            <button class="nav-btn" data-tab="ai" id="ai-tab">
+                <i class="fas fa-robot"></i>
+                AI Assistant
+            </button>
+            <button class="nav-btn" data-tab="citizen-requests" id="citizen-tab" data-permission="CITIZEN">
+                <i class="fas fa-user-plus"></i>
+                Request Case
+            </button>
+            <button class="nav-btn" data-tab="system-admin" id="admin-tab" data-permission="SYSTEM_ADMIN">
+                <i class="fas fa-cogs"></i>
+                System Admin
+            </button>
+        </nav>
+
+        <!-- Main Content with Glass Effect -->
+        <main class="main-content glass-card">
+            
+            <!-- Upload Evidence Tab -->
+            <div id="upload-content" class="tab-content active">
+                <div class="section-header">
+                    <span class="emoji">📤</span>
+                    <h2>Upload Digital Evidence</h2>
+                </div>
+                
+                <div class="form-container">
+                    <form id="upload-form" class="upload-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="case-number">
+                                    <i class="fas fa-folder"></i> Case Number
+                                </label>
+                                <select id="case-number" name="case_number" required>
+                                    <option value="">Select a case...</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="evidence-type">
+                                    <i class="fas fa-tag"></i> Evidence Type
+                                </label>
+                                <select id="evidence-type" name="evidence_type" required>
+                                    <option value="">Select Evidence Type...</option>
+                                    <option value="IMAGE">📷 Image/Photo</option>
+                                    <option value="VIDEO">🎥 Video</option>
+                                    <option value="DOCUMENT">📄 Document</option>
+                                    <option value="AUDIO">🎵 Audio Recording</option>
+                                    <option value="EMAIL">📧 Email</option>
+                                    <option value="CHAT_LOG">💬 Chat Log</option>
+                                    <option value="SCREENSHOT">📱 Screenshot</option>
+                                    <option value="FORENSIC_IMAGE">🔍 Forensic Image</option>
+                                    <option value="LOG_FILE">📝 Log File</option>
+                                    <option value="OTHER">📦 Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="evidence-location">
+                                <i class="fas fa-map-marker-alt"></i> Location
+                            </label>
+                            <input type="text" id="evidence-location" name="location" 
+                                   placeholder="Where was this evidence obtained?">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="evidence-file">
+                                <i class="fas fa-file-upload"></i> Evidence File
+                            </label>
+                            <div class="file-upload-area" id="file-upload-area">
+                                <input type="file" id="evidence-file" name="file" required hidden>
+                                <div class="upload-icon">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </div>
+                                <div class="upload-text">Drop files here or click to browse</div>
+                                <div class="upload-subtext">Maximum file size: 100MB</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="evidence-description">
+                                <i class="fas fa-align-left"></i> Description
+                            </label>
+                            <textarea id="evidence-description" name="description" rows="4" 
+                                      placeholder="Describe the evidence and its relevance to the case..."></textarea>
+                        </div>
+                        
+                        <div class="progress-container" id="upload-progress" style="display: none;">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill"></div>
+                            </div>
+                            <div class="progress-text" id="progress-text">Uploading...</div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="upload-btn">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                Upload Evidence
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="clearForm()">
+                                <i class="fas fa-times"></i>
+                                Clear Form
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Case Management Tab -->
+            <div id="cases-content" class="tab-content">
+                <div class="section-header">
+                    <span class="emoji">📁</span>
+                    <h2>Case Management</h2>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-folder-plus"></i>
+                        </div>
+                        <div class="card-title">Case Operations</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-actions">
+                            <button class="btn btn-primary" onclick="showCreateCaseModal()">
+                                <i class="fas fa-plus"></i>
+                                Create New Case
+                            </button>
+                            <button class="btn btn-secondary" onclick="loadCases()">
+                                <i class="fas fa-sync"></i>
+                                Refresh Cases
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="cases-display" class="grid grid-3">
+                    <!-- Cases will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Evidence Manager Tab -->
+            <div id="evidence-content" class="tab-content">
+                <div class="section-header">
+                    <span class="emoji">📁</span>
+                    <h2>Evidence Manager</h2>
+                    <p>View, download, and manage all uploaded evidence with blockchain verification</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-filter"></i>
+                        </div>
+                        <div class="card-title">Evidence Filters</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="evidence-search">Search</label>
+                                <input type="text" id="evidence-search" placeholder="🔍 Search evidence...">
+                            </div>
+                            <div class="form-group">
+                                <label for="evidence-case-filter">Case</label>
+                                <select id="evidence-case-filter">
+                                    <option value="">All Cases</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="evidence-type-filter">Type</label>
+                                <select id="evidence-type-filter">
+                                    <option value="">All Types</option>
+                                    <option value="IMAGE">📷 Image</option>
+                                    <option value="VIDEO">🎥 Video</option>
+                                    <option value="DOCUMENT">📄 Document</option>
+                                    <option value="AUDIO">🎵 Audio</option>
+                                    <option value="EMAIL">📧 Email</option>
+                                    <option value="CHAT_LOG">💬 Chat Log</option>
+                                    <option value="SCREENSHOT">📱 Screenshot</option>
+                                    <option value="FORENSIC_IMAGE">🔍 Forensic</option>
+                                    <option value="LOG_FILE">📝 Log File</option>
+                                    <option value="OTHER">📦 Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="evidence-verified-filter">Status</label>
+                                <select id="evidence-verified-filter">
+                                    <option value="">All Status</option>
+                                    <option value="true">✅ Verified Only</option>
+                                    <option value="false">⏳ Unverified Only</option>
+                                    <option value="blockchain">⛓️ Blockchain Only</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <button class="btn btn-primary" onclick="app.loadEvidenceList()">
+                                    <i class="fas fa-sync"></i>
+                                    Refresh
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="evidence-stats" id="evidence-stats">
+                    <!-- Evidence statistics will be populated by JavaScript -->
+                </div>
+                
+                <div id="evidence-display" class="evidence-container">
+                    <!-- Evidence will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Advanced Audit Logs Tab -->
+            <div id="audit-content" class="tab-content">
+                <div class="section-header">
+                    <span class="emoji">🔍</span>
+                    <h2>Advanced Audit System</h2>
+                </div>
+                
+                <!-- Real-time Monitoring Dashboard -->
+                <div class="grid grid-4">
+                    <div class="card animate-pulse">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-activity"></i>
+                            </div>
+                            <div class="card-title">Actions Today</div>
+                        </div>
+                        <div class="card-content">
+                            <div style="font-size: 2rem; font-weight: bold; color: #4CAF50;" id="total-actions-today">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card animate-pulse">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="card-title">Failed Actions</div>
+                        </div>
+                        <div class="card-content">
+                            <div style="font-size: 2rem; font-weight: bold; color: #f44336;" id="failed-actions-today">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card animate-pulse">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="card-title">High Risk Events</div>
+                        </div>
+                        <div class="card-content">
+                            <div style="font-size: 2rem; font-weight: bold; color: #ff9800;" id="high-risk-actions-today">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card animate-pulse">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="card-title">Unique IPs</div>
+                        </div>
+                        <div class="card-content">
+                            <div style="font-size: 2rem; font-weight: bold; color: #2196f3;" id="unique-ips-count">0</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Advanced Filters and Controls -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-sliders-h"></i>
+                        </div>
+                        <div class="card-title">Advanced Filter Controls</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" id="audit-search" placeholder="🔍 Search audit logs...">
+                            </div>
+                            <div class="form-group">
+                                <select id="audit-action-filter">
+                                    <option value="">All Actions</option>
+                                    <option value="EVIDENCE_UPLOADED">Evidence Uploaded</option>
+                                    <option value="CASE_CREATED">Case Created</option>
+                                    <option value="USER_LOGIN">User Login</option>
+                                    <option value="USER_LOGIN_FAILED">Failed Login</option>
+                                    <option value="USER_LOGOUT">User Logout</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <select id="threat-level-filter">
+                                    <option value="">All Threat Levels</option>
+                                    <option value="LOW">Low</option>
+                                    <option value="MEDIUM">Medium</option>
+                                    <option value="HIGH">High</option>
+                                    <option value="CRITICAL">Critical</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <input type="date" id="start-date-filter" placeholder="Start Date">
+                            </div>
+                            <div class="form-group">
+                                <input type="date" id="end-date-filter" placeholder="End Date">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <button class="btn btn-primary" onclick="app.loadAdvancedAuditLogs()">
+                                    <i class="fas fa-sync"></i>
+                                    Refresh
+                                </button>
+                            </div>
+                            <div class="form-group">
+                                <button class="btn btn-secondary" onclick="app.exportAuditLogs('JSON')">
+                                    <i class="fas fa-download"></i>
+                                    Export JSON
+                                </button>
+                            </div>
+                            <div class="form-group">
+                                <button class="btn btn-secondary" onclick="app.exportAuditLogs('CSV')">
+                                    <i class="fas fa-file-csv"></i>
+                                    Export CSV
+                                </button>
+                            </div>
+                            <div class="form-group">
+                                <button class="btn btn-secondary" onclick="app.exportAuditLogs('PDF')">
+                                    <i class="fas fa-file-pdf"></i>
+                                    Export PDF
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Real-time Audit Feed -->
+                <div class="grid grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-stream"></i>
+                            </div>
+                            <div class="card-title">Real-time Audit Feed</div>
+                        </div>
+                        <div class="card-content">
+                            <div id="real-time-audit-feed" style="height: 400px; overflow-y: auto;">
+                                <!-- Real-time audit logs will appear here -->
+                                <div class="no-data">
+                                    <div class="no-data-icon">📡</div>
+                                    <p>Waiting for real-time audit events...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <div class="card-title">Analytics Dashboard</div>
+                        </div>
+                        <div class="card-content">
+                            <div id="action-counts" style="margin-bottom: 1rem;">
+                                <h4>Action Distribution</h4>
+                                <!-- Action counts will be populated here -->
+                            </div>
+                            <div id="risk-distribution">
+                                <h4>Risk Level Distribution</h4>
+                                <!-- Risk distribution will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Threat Detection Alerts -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="card-title">Threat Detection Alerts</div>
+                    </div>
+                    <div class="card-content">
+                        <div id="threat-detection-alerts">
+                            <!-- Threat alerts will be populated here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Advanced Audit Logs Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-list"></i>
+                        </div>
+                        <div class="card-title">Advanced Audit Logs</div>
+                    </div>
+                    <div class="card-content">
+                        <div id="advanced-audit-logs">
+                            <!-- Advanced audit logs will be populated here -->
+                        </div>
+                        <div id="advanced-audit-pagination" style="margin-top: 1rem;">
+                            <!-- Pagination controls will be populated here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Compliance Metrics -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <div class="card-title">Compliance Metrics</div>
+                    </div>
+                    <div class="card-content">
+                        <div id="compliance-metrics">
+                            <!-- Compliance metrics will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Monitor Tab -->
+            <div id="security-content" class="tab-content">
+                <div class="section-header">
+                    <span class="emoji">🔒</span>
+                    <h2>Security Monitor</h2>
+                </div>
+                
+                <!-- Security Overview Cards -->
+                <div class="grid grid-4">
+                    <div class="card hover-glow">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="card-title">Active Threats</div>
+                        </div>
+                        <div class="card-content">
+                            <div style="font-size: 2rem; font-weight: bold; color: #f44336;" id="active-threats-count">0</div>
+                            <small>Security incidents</small>
+                        </div>
+                    </div>
+                    
+                    <div class="card hover-glow">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-user-times"></i>
+                            </div>
+                            <div class="card-title">Failed Logins</div>
+                        </div>
+                        <div class="card-content">
+                            <div style="font-size: 2rem; font-weight: bold; color: #ff9800;" id="failed-logins-count">0</div>
+                            <small>Last 24 hours</small>
+                        </div>
+                    </div>
+                    
+                    <div class="card hover-glow">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="card-title">High Risk Actions</div>
+                        </div>
+                        <div class="card-content">
+                            <div style="font-size: 2rem; font-weight: bold; color: #ff5722;" id="high-risk-actions-count">0</div>
+                            <small>Risk score ≥ 60</small>
+                        </div>
+                    </div>
+                    
+                    <div class="card hover-glow">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-moon"></i>
+                            </div>
+                            <div class="card-title">Off-Hours Activity</div>
+                        </div>
+                        <div class="card-content">
+                            <div style="font-size: 2rem; font-weight: bold; color: #9c27b0;" id="off-hours-activity-count">0</div>
+                            <small>10 PM - 6 AM</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Active Threats Section -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="card-title">🚨 Active Security Threats</div>
+                    </div>
+                    <div class="card-content">
+                        <div id="active-threats-container">
+                            <!-- Active threats will be populated here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Security Incidents Management -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <div class="card-title">🔍 Security Incidents Management</div>
+                    </div>
+                    <div class="card-content">
+                        <div id="security-incidents-container">
+                            <!-- Security incidents will be populated here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Network Security Analysis -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <div class="card-title">🌐 Network Security Analysis</div>
+                    </div>
+                    <div class="card-content">
+                        <div id="network-analysis-container">
+                            <!-- Network analysis will be populated here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Traditional Security Status -->
+                <div class="grid grid-3">
+                    <div class="card hover-glow">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="card-title">System Security</div>
+                        </div>
+                        <div class="card-content">
+                            <div class="badge badge-success">
+                                <i class="fas fa-check"></i>
+                                All Systems Secure
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card hover-glow">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-link"></i>
+                            </div>
+                            <div class="card-title">Blockchain Status</div>
+                        </div>
+                        <div class="card-content" id="blockchain-status">
+                            <!-- Blockchain status will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="card hover-glow">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="card-title">Security Events</div>
+                        </div>
+                        <div class="card-content" id="security-events">
+                            <!-- Security events will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div id="analytics-content" class="tab-content">
+                <div class="section-header">
+                    <span class="emoji">📊</span>
+                    <h2>Analytics Dashboard</h2>
+                </div>
+                
+                <!-- Time Range Selector -->
+                <div class="card">
+                    <div class="card-content">
+                        <div class="time-range-selector">
+                            <button class="time-range-btn active" data-range="1d" onclick="app.changeAnalyticsTimeRange('1d')">24 Hours</button>
+                            <button class="time-range-btn" data-range="7d" onclick="app.changeAnalyticsTimeRange('7d')">7 Days</button>
+                            <button class="time-range-btn" data-range="30d" onclick="app.changeAnalyticsTimeRange('30d')">30 Days</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Evidence Analytics Overview -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="card-title">📁 Evidence Analytics</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="grid grid-4">
+                            <div class="metric-card">
+                                <div class="metric-value" id="total-evidence-count">0</div>
+                                <div class="metric-label">Total Evidence</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value" id="blockchain-stored-count">0</div>
+                                <div class="metric-label">Blockchain Stored</div>
+                                <div class="metric-percentage" id="blockchain-percentage">0%</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value" id="verified-evidence-count">0</div>
+                                <div class="metric-label">Verified Evidence</div>
+                                <div class="metric-percentage" id="verification-percentage">0%</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value" id="recent-uploads-count">0</div>
+                                <div class="metric-label">Recent Uploads</div>
+                                <div class="metric-info" id="avg-file-size">Avg: 0 MB</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Performance Analytics -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <div class="card-title">⚡ System Performance</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="grid grid-4">
+                            <div class="metric-card">
+                                <div class="metric-value" id="total-actions-count">0</div>
+                                <div class="metric-label">Total Actions</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value" id="successful-actions-count">0</div>
+                                <div class="metric-label">Successful Actions</div>
+                                <div class="metric-percentage" id="success-rate-percentage">0%</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value" id="avg-risk-score">0</div>
+                                <div class="metric-label">Avg Risk Score</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value" id="high-risk-actions-analytics">0</div>
+                                <div class="metric-label">High Risk Actions</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Charts Section -->
+                <div class="grid grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="card-title">📈 Activity Timeline</div>
+                        </div>
+                        <div class="card-content">
+                            <canvas id="activity-timeline-chart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <div class="card-title">⚠️ Risk Distribution</div>
+                        </div>
+                        <div class="card-content">
+                            <canvas id="risk-distribution-chart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="card-title">📊 Evidence Types</div>
+                        </div>
+                        <div class="card-content">
+                            <canvas id="evidence-types-chart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="card-title">🔥 Top Actions</div>
+                        </div>
+                        <div class="card-content">
+                            <canvas id="top-actions-chart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Detailed Analytics -->
+                <div class="grid grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="card-title">📅 Daily Upload Trends</div>
+                        </div>
+                        <div class="card-content">
+                            <div id="daily-uploads-trend">
+                                <!-- Daily uploads trend will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="card-title">👥 User Activity</div>
+                        </div>
+                        <div class="card-content">
+                            <div id="top-users-analytics">
+                                <!-- Top users will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- System Health Card (keeping existing) -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div class="card-title">System Health</div>
+                    </div>
+                    <div class="card-content" id="system-health">
+                        <!-- System health will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Assistant Tab -->
+            <div id="ai-content" class="tab-content">
+                <div class="section-header">
+                    <span class="emoji">🤖</span>
+                    <h2>NAVCIS AI Assistant</h2>
+                    <p>Narayan AI Virtual Crime Investigation System - Your intelligent investigation partner</p>
+                </div>
+                
+                <!-- AI Status Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="card-title">AI System Status</div>
+                    </div>
+                    <div class="card-content" id="ai-status-content">
+                        <div class="loading-message">Loading AI status...</div>
+                    </div>
+                </div>
+                
+                <!-- Main Chat Interface -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="card-title">Interactive AI Assistant</div>
+                        <div style="margin-left: auto; display: flex; gap: 0.5rem;">
+                            <button class="btn btn-small btn-secondary" onclick="clearAIContext()">
+                                <i class="fas fa-broom"></i> Clear Context
+                            </button>
+                            <button class="btn btn-small btn-secondary" onclick="showAIHelp()">
+                                <i class="fas fa-question-circle"></i> Help
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div id="ai-chat-container" style="height: 400px; overflow-y: auto; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 1rem; margin-bottom: 1rem; background: rgba(0,0,0,0.2);">
+                            <div id="ai-welcome-message" style="color: rgba(255,255,255,0.8); text-align: center; margin-top: 50px;">
+                                <div style="font-size: 3rem; margin-bottom: 1rem;">🤖</div>
+                                <h3 style="color: #4CAF50; margin-bottom: 1rem;">NAVCIS Ready</h3>
+                                <p><strong>Narayan AI Virtual Crime Investigation System</strong></p>
+                                <p>Your advanced AI assistant for digital evidence management and cybercrime investigation.</p>
+                                <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(76, 175, 80, 0.1); border-radius: 8px; border-left: 4px solid #4CAF50;">
+                                    <p><strong>I can help you with:</strong></p>
+                                    <ul style="text-align: left; margin: 0.5rem 0;">
+                                        <li>🔍 Digital evidence analysis and forensics</li>
+                                        <li>⚖️ Legal procedures and compliance</li>
+                                        <li>🛡️ Security threat assessment</li>
+                                        <li>📋 Case management strategies</li>
+                                        <li>🔧 System troubleshooting</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <input type="text" id="ai-chat-input" placeholder="Ask NAVCIS about evidence analysis, investigation procedures, legal requirements..." style="flex: 1; padding: 0.75rem; border: 1px solid rgba(255,255,255,0.3); border-radius: 10px; background: rgba(255,255,255,0.1); color: white;">
+                            <button class="btn btn-primary" onclick="sendAIMessage()" id="ai-send-btn">
+                                <i class="fas fa-paper-plane"></i>
+                                Send
+                            </button>
+                        </div>
+                        
+                        <!-- Quick Action Buttons -->
+                        <div style="margin-top: 1rem;">
+                            <h4 style="color: rgba(255,255,255,0.8); margin-bottom: 0.5rem;">Quick Actions:</h4>
+                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                <button class="btn btn-secondary btn-small" onclick="sendPresetMessage('How do I properly analyze digital evidence for cybercrime cases?')">
+                                    🔍 Evidence Analysis Guide
+                                </button>
+                                <button class="btn btn-secondary btn-small" onclick="sendPresetMessage('What are the legal requirements for evidence chain of custody in Nepal?')">
+                                    ⚖️ Legal Requirements
+                                </button>
+                                <button class="btn btn-secondary btn-small" onclick="sendPresetMessage('How can I secure digital evidence from tampering?')">
+                                    🔒 Security Best Practices
+                                </button>
+                                <button class="btn btn-secondary btn-small" onclick="sendPresetMessage('What investigation steps should I follow for a cybercrime case?')">
+                                    📋 Investigation Process
+                                </button>
+                                <button class="btn btn-secondary btn-small" onclick="analyzeSecurityThreats()">
+                                    🛡️ Analyze Security Threats
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Rate Limit Display -->
+                        <div id="ai-rate-limit" style="margin-top: 1rem; padding: 0.5rem; background: rgba(255,255,255,0.05); border-radius: 8px; font-size: 0.9rem; color: rgba(255,255,255,0.6);">
+                            <i class="fas fa-tachometer-alt"></i> <span id="rate-limit-text">Loading usage statistics...</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Evidence Analysis Section -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <div class="card-title">Evidence Analysis</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-group">
+                            <label for="evidence-id-ai">Evidence ID for AI Analysis</label>
+                            <input type="text" id="evidence-id-ai" placeholder="Enter evidence ID or select from Evidence Manager...">
+                        </div>
+                        <button class="btn btn-primary" onclick="analyzeEvidence()">
+                            <i class="fas fa-microscope"></i>
+                            Analyze Evidence with AI
+                        </button>
+                        <div id="ai-analysis-result" style="margin-top: 1rem;">
+                            <!-- AI analysis results will appear here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI Analytics Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="card-title">AI Assistant Analytics</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="grid grid-3">
+                            <div class="stat-card">
+                                <h3 id="ai-total-interactions">0</h3>
+                                <p>Total Interactions</p>
+                                <small>This session</small>
+                            </div>
+                            <div class="stat-card">
+                                <h3 id="ai-context-stored">0</h3>
+                                <p>Context Memory</p>
+                                <small>Conversations stored</small>
+                            </div>
+                            <div class="stat-card">
+                                <h3 id="ai-success-rate">100%</h3>
+                                <p>Success Rate</p>
+                                <small>Successful responses</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Citizen Case Request Tab -->
+            <div id="citizen-requests" class="tab-content">
+                <div class="section-header">
+                    <span class="emoji">📋</span>
+                    <h2>Request Case Investigation</h2>
+                    <p>Submit your case request to the authorities for investigation</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <div class="card-title">Submit New Case Request</div>
+                    </div>
+                    <div class="card-content">
+                        <form id="case-request-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="request-case-title">
+                                        <i class="fas fa-heading"></i> Case Title
+                                    </label>
+                                    <input type="text" id="request-case-title" name="case_title" required
+                                           placeholder="Brief title describing your case">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="request-case-type">
+                                        <i class="fas fa-tag"></i> Case Type
+                                    </label>
+                                    <select id="request-case-type" name="case_type" required>
+                                        <option value="">Select Case Type...</option>
+                                        <option value="CYBERCRIME">🔒 Cybercrime</option>
+                                        <option value="FRAUD">💰 Fraud</option>
+                                        <option value="HARASSMENT">⚠️ Harassment</option>
+                                        <option value="IDENTITY_THEFT">🆔 Identity Theft</option>
+                                        <option value="SCAM">🎯 Scam</option>
+                                        <option value="FINANCIAL_CRIME">💳 Financial Crime</option>
+                                        <option value="DATA_BREACH">📊 Data Breach</option>
+                                        <option value="ONLINE_THREAT">🌐 Online Threat</option>
+                                        <option value="OTHER">📋 Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="request-incident-date">
+                                        <i class="fas fa-calendar"></i> Incident Date
+                                    </label>
+                                    <input type="date" id="request-incident-date" name="incident_date">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="request-location">
+                                        <i class="fas fa-map-marker-alt"></i> Location
+                                    </label>
+                                    <input type="text" id="request-location" name="location"
+                                           placeholder="Where did this incident occur?">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="request-description">
+                                    <i class="fas fa-align-left"></i> Case Description
+                                </label>
+                                <textarea id="request-description" name="case_description" rows="5" required
+                                          placeholder="Provide detailed information about the incident, including what happened, when, and any relevant details..."></textarea>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="request-priority">
+                                        <i class="fas fa-exclamation-triangle"></i> Priority Level
+                                    </label>
+                                    <select id="request-priority" name="priority">
+                                        <option value="LOW">🟢 Low</option>
+                                        <option value="MEDIUM" selected>🟡 Medium</option>
+                                        <option value="HIGH">🔴 High</option>
+                                        <option value="URGENT">🚨 Urgent</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="request-urgency">
+                                        <i class="fas fa-clock"></i> Urgency Level
+                                    </label>
+                                    <select id="request-urgency" name="urgency_level">
+                                        <option value="NORMAL" selected>📅 Normal</option>
+                                        <option value="EXPEDITED">⏰ Expedited</option>
+                                        <option value="EMERGENCY">🚨 Emergency</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="request-contact-phone">
+                                        <i class="fas fa-phone"></i> Contact Phone
+                                    </label>
+                                    <input type="tel" id="request-contact-phone" name="contact_phone"
+                                           placeholder="Your contact phone number">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="request-contact-email">
+                                        <i class="fas fa-envelope"></i> Contact Email
+                                    </label>
+                                    <input type="email" id="request-contact-email" name="contact_email"
+                                           placeholder="Your contact email address">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="request-evidence-description">
+                                    <i class="fas fa-file-alt"></i> Evidence Description
+                                </label>
+                                <textarea id="request-evidence-description" name="evidence_description" rows="3"
+                                          placeholder="Describe any evidence you have or plan to provide (files, screenshots, documents, etc.)..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="request-additional-info">
+                                    <i class="fas fa-info-circle"></i> Additional Information
+                                </label>
+                                <textarea id="request-additional-info" name="additional_info" rows="3"
+                                          placeholder="Any additional information that might be relevant to your case..."></textarea>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary" id="submit-request-btn">
+                                    <i class="fas fa-paper-plane"></i>
+                                    Submit Case Request
+                                </button>
+                                <button type="button" class="btn btn-secondary" onclick="clearRequestForm()">
+                                    <i class="fas fa-times"></i>
+                                    Clear Form
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-list"></i>
+                        </div>
+                        <div class="card-title">My Case Requests</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-actions">
+                            <button class="btn btn-primary" onclick="loadMyRequests()">
+                                <i class="fas fa-refresh"></i>
+                                Refresh My Requests
+                            </button>
+                        </div>
+                        <div id="my-requests-container">
+                            <!-- My requests will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Administration Tab -->
+            <div id="system-admin" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div class="card-title">System Administration</div>
+                        <div class="admin-access-warning">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Administrator Access Only</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="admin-tabs">
+                            <button class="admin-tab-btn active" onclick="showAdminTab('dashboard')">
+                                <i class="fas fa-tachometer-alt"></i>
+                                Dashboard
+                            </button>
+                            <button class="admin-tab-btn" onclick="showAdminTab('users')">
+                                <i class="fas fa-users"></i>
+                                User Management
+                            </button>
+                            <button class="admin-tab-btn" onclick="showAdminTab('maintenance')">
+                                <i class="fas fa-tools"></i>
+                                Maintenance
+                            </button>
+                            <button class="admin-tab-btn" onclick="showAdminTab('config')">
+                                <i class="fas fa-cog"></i>
+                                Configuration
+                            </button>
+                        </div>
+
+                        <!-- Admin Dashboard Tab -->
+                        <div id="admin-dashboard" class="admin-tab-content active">
+                            <h3>System Overview</h3>
+                            <div id="system-stats-grid" class="stats-grid">
+                                <!-- System stats will be populated by JavaScript -->
+                            </div>
+
+                            <div class="admin-actions">
+                                <h4>Quick Actions</h4>
+                                <div class="quick-actions-grid">
+                                    <button class="btn btn-primary" onclick="refreshSystemStats()">
+                                        <i class="fas fa-sync"></i>
+                                        Refresh Statistics
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="createSystemBackup()">
+                                        <i class="fas fa-download"></i>
+                                        Create Backup
+                                    </button>
+                                    <button class="btn btn-warning" onclick="optimizeDatabase()">
+                                        <i class="fas fa-database"></i>
+                                        Optimize Database
+                                    </button>
+                                    <button class="btn btn-info" onclick="viewSystemHealth()">
+                                        <i class="fas fa-heartbeat"></i>
+                                        System Health
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="case-requests-section">
+                                <h4>
+                                    <i class="fas fa-inbox"></i>
+                                    Citizen Case Requests
+                                    <span id="pending-requests-badge" class="badge badge-warning">0</span>
+                                </h4>
+                                <div class="case-requests-filters">
+                                    <select id="request-status-filter" onchange="filterCaseRequests()">
+                                        <option value="PENDING">Pending Requests</option>
+                                        <option value="APPROVED">Approved Requests</option>
+                                        <option value="REJECTED">Rejected Requests</option>
+                                        <option value="ALL">All Requests</option>
+                                    </select>
+                                    <button class="btn btn-primary" onclick="loadCaseRequests()">
+                                        <i class="fas fa-refresh"></i>
+                                        Refresh
+                                    </button>
+                                </div>
+                                <div id="case-requests-container">
+                                    <!-- Case requests will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- User Management Tab -->
+                        <div id="admin-users" class="admin-tab-content">
+                            <div class="user-management-header">
+                                <h3>User Management</h3>
+                                <button class="btn btn-primary" onclick="refreshUserList()">
+                                    <i class="fas fa-sync"></i>
+                                    Refresh
+                                </button>
+                            </div>
+                            <div id="users-list-container">
+                                <!-- Users list will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- Maintenance Tab -->
+                        <div id="admin-maintenance" class="admin-tab-content">
+                            <h3>System Maintenance</h3>
+                            <div class="maintenance-operations">
+                                <div class="maintenance-card">
+                                    <h4>Database Maintenance</h4>
+                                    <p>Clean up old logs and optimize database performance</p>
+                                    <div class="maintenance-actions">
+                                        <button class="btn btn-warning" onclick="performMaintenance('cleanup_old_logs')">
+                                            <i class="fas fa-trash"></i>
+                                            Clean Old Logs
+                                        </button>
+                                        <button class="btn btn-primary" onclick="performMaintenance('optimize_database')">
+                                            <i class="fas fa-database"></i>
+                                            Optimize Database
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="maintenance-card">
+                                    <h4>Security Maintenance</h4>
+                                    <p>Reset security counters and clean up threats</p>
+                                    <div class="maintenance-actions">
+                                        <button class="btn btn-success" onclick="performMaintenance('reset_failed_logins')">
+                                            <i class="fas fa-unlock"></i>
+                                            Reset Failed Logins
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="maintenance-results">
+                                <!-- Maintenance results will appear here -->
+                            </div>
+                        </div>
+
+                        <!-- Configuration Tab -->
+                        <div id="admin-config" class="admin-tab-content">
+                            <h3>System Configuration</h3>
+                            <div id="system-config-display">
+                                <!-- Configuration will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Container -->
+    <div id="modal-container"></div>
+    
+    <!-- Notification Container -->
+    <div id="notification-container" style="position: fixed; top: 20px; right: 20px; z-index: 10000;"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+    
+    <script>
+        // Initialize particles background
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            
+            // Initialize the app
+            if (typeof app !== 'undefined') {
+                app.init();
+            }
+            
+            // Set up tab event listeners
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    if (tabName === 'ai') {
+                        // Load AI status when AI tab is opened
+                        setTimeout(() => {
+                            loadAIStatus();
+                        }, 100);
+                    }
+                });
+            });
+        });
+        
+        // NAVCIS AI Assistant functionality
+        let aiInteractionCount = 0;
+        let aiSuccessCount = 0;
+        
+        function loadAIStatus() {
+            const token = localStorage.getItem('auth_token') || localStorage.getItem('token') || sessionStorage.getItem('auth_token') || sessionStorage.getItem('token');
+            fetch('/api/ai/status', {
+                method: 'GET',
+                headers: {
+                    'Authorization': 'Bearer ' + token
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    updateAIStatus(data);
+                    updateRateLimit(data.rate_limit);
+                }
+            })
+            .catch(error => {
+                console.error('Failed to load AI status:', error);
+            });
+        }
+        
+        function updateAIStatus(status) {
+            const statusContainer = document.getElementById('ai-status-content');
+            statusContainer.innerHTML = `
+                <div class="grid grid-3">
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: #4CAF50; font-size: 1.5rem;">${status.status.toUpperCase()}</div>
+                        <div class="stat-label">System Status</div>
+                        <small>${status.assistant_name} v${status.version}</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: #2196F3; font-size: 1.5rem;">${status.rate_limit.requests_remaining}</div>
+                        <div class="stat-label">Requests Available</div>
+                        <small>Resets in 1 hour</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: #FF9800; font-size: 1.5rem;">${status.context.conversations_stored}</div>
+                        <div class="stat-label">Context Memory</div>
+                        <small>Max ${status.context.max_conversations} conversations</small>
+                    </div>
+                </div>
+                <div style="margin-top: 1rem; padding: 1rem; background: rgba(76, 175, 80, 0.1); border-radius: 8px; border-left: 4px solid #4CAF50;">
+                    <h4 style="color: #4CAF50; margin-bottom: 0.5rem;">NAVCIS Capabilities</h4>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                        ${status.capabilities.map(cap => `<span style="background: rgba(76, 175, 80, 0.2); padding: 0.25rem 0.5rem; border-radius: 15px; font-size: 0.9rem;">${cap}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+            
+            // Update analytics
+            document.getElementById('ai-context-stored').textContent = status.context.conversations_stored;
+        }
+        
+        function updateRateLimit(rateLimit) {
+            const rateLimitText = document.getElementById('rate-limit-text');
+            if (rateLimitText) {
+                rateLimitText.innerHTML = `Requests used: ${rateLimit.requests_used}/50 this hour | Remaining: ${rateLimit.requests_remaining}`;
+            }
+        }
+        
+        function sendAIMessage() {
+            const input = document.getElementById('ai-chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            // Hide welcome message if it exists
+            const welcomeMessage = document.getElementById('ai-welcome-message');
+            if (welcomeMessage) {
+                welcomeMessage.style.display = 'none';
+            }
+            
+            const chatContainer = document.getElementById('ai-chat-container');
+            
+            // Add user message
+            const userMessage = document.createElement('div');
+            userMessage.className = 'user-message';
+            userMessage.style.cssText = 'margin-bottom: 1rem; padding: 0.75rem; background: rgba(33, 150, 243, 0.2); border-radius: 10px; text-align: right; border-left: 4px solid #2196F3;';
+            userMessage.innerHTML = `<strong style="color: #2196F3;">You:</strong> ${message}`;
+            chatContainer.appendChild(userMessage);
+            
+            // Clear input and disable send button
+            input.value = '';
+            const sendBtn = document.getElementById('ai-send-btn');
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            
+            // Show loading
+            const loadingMessage = document.createElement('div');
+            loadingMessage.className = 'ai-loading';
+            loadingMessage.style.cssText = 'margin-bottom: 1rem; padding: 0.75rem; background: rgba(76, 175, 80, 0.1); border-radius: 10px; border-left: 4px solid #4CAF50;';
+            loadingMessage.innerHTML = '<strong style="color: #4CAF50;">NAVCIS:</strong> <span class="loading-spinner"></span> Analyzing your request...';
+            chatContainer.appendChild(loadingMessage);
+            
+            // Scroll to bottom
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            
+            // Send to AI
+            const token = localStorage.getItem('auth_token') || localStorage.getItem('token') || sessionStorage.getItem('auth_token') || sessionStorage.getItem('token');
+            fetch('/api/ai/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({ message: message })
+            })
+            .then(response => response.json())
+            .then(data => {
+                chatContainer.removeChild(loadingMessage);
+                
+                const aiMessage = document.createElement('div');
+                aiMessage.className = 'ai-message';
+                
+                aiInteractionCount++;
+                
+                if (data.success) {
+                    aiSuccessCount++;
+                    aiMessage.style.cssText = 'margin-bottom: 1rem; padding: 0.75rem; background: rgba(76, 175, 80, 0.2); border-radius: 10px; border-left: 4px solid #4CAF50; line-height: 1.6;';
+                    aiMessage.innerHTML = `<strong style="color: #4CAF50;">NAVCIS:</strong> ${data.response}`;
+                } else {
+                    aiMessage.style.cssText = 'margin-bottom: 1rem; padding: 0.75rem; background: rgba(244, 67, 54, 0.2); border-radius: 10px; border-left: 4px solid #f44336;';
+                    
+                    if (data.rate_limited) {
+                        aiMessage.innerHTML = `<strong style="color: #f44336;">NAVCIS:</strong> ⏳ Rate limit reached. Please wait before making another request.`;
+                    } else if (data.timeout) {
+                        aiMessage.innerHTML = `<strong style="color: #f44336;">NAVCIS:</strong> ⏱️ Request timeout. I'm experiencing high load, please try again.`;
+                    } else {
+                        aiMessage.innerHTML = `<strong style="color: #f44336;">NAVCIS:</strong> ❌ ${data.error}`;
+                    }
+                }
+                
+                chatContainer.appendChild(aiMessage);
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+                
+                // Update analytics
+                updateAIAnalytics();
+                
+                // Reload status to update rate limits
+                loadAIStatus();
+            })
+            .catch(error => {
+                chatContainer.removeChild(loadingMessage);
+                
+                const errorMessage = document.createElement('div');
+                errorMessage.className = 'ai-message';
+                errorMessage.style.cssText = 'margin-bottom: 1rem; padding: 0.75rem; background: rgba(244, 67, 54, 0.2); border-radius: 10px; border-left: 4px solid #f44336;';
+                errorMessage.innerHTML = `<strong style="color: #f44336;">NAVCIS:</strong> 🚫 Connection error. Please check your internet connection and try again.`;
+                chatContainer.appendChild(errorMessage);
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+                
+                aiInteractionCount++;
+                updateAIAnalytics();
+            })
+            .finally(() => {
+                // Re-enable send button
+                sendBtn.disabled = false;
+                sendBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send';
+            });
+        }
+        
+        function sendPresetMessage(message) {
+            const input = document.getElementById('ai-chat-input');
+            input.value = message;
+            sendAIMessage();
+        }
+        
+        function clearAIContext() {
+            const token = localStorage.getItem('auth_token') || localStorage.getItem('token') || sessionStorage.getItem('auth_token') || sessionStorage.getItem('token');
+            fetch('/api/ai/clear-context', {
+                method: 'POST',
+                headers: {
+                    'Authorization': 'Bearer ' + token
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Clear chat container and show welcome message
+                    const chatContainer = document.getElementById('ai-chat-container');
+                    const welcomeMessage = document.getElementById('ai-welcome-message');
+                    
+                    // Remove all messages except welcome
+                    const messages = chatContainer.querySelectorAll('.user-message, .ai-message, .ai-loading');
+                    messages.forEach(msg => msg.remove());
+                    
+                    // Show welcome message
+                    if (welcomeMessage) {
+                        welcomeMessage.style.display = 'block';
+                    }
+                    
+                    showNotification('Conversation context cleared successfully', 'success');
+                    loadAIStatus(); // Reload status
+                } else {
+                    showNotification('Failed to clear context: ' + data.error, 'error');
+                }
+            })
+            .catch(error => {
+                showNotification('Failed to clear context', 'error');
+            });
+        }
+        
+        function showAIHelp() {
+            const token = localStorage.getItem('auth_token') || localStorage.getItem('token') || sessionStorage.getItem('auth_token') || sessionStorage.getItem('token');
+            fetch('/api/ai/help', {
+                method: 'GET',
+                headers: {
+                    'Authorization': 'Bearer ' + token
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const help = data.help;
+                    const helpContent = `
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h2><i class="fas fa-question-circle"></i> NAVCIS AI Assistant Help</h2>
+                                <button class="modal-close" onclick="closeModal()">&times;</button>
+                            </div>
+                            <div class="modal-body">
+                                <div style="padding: 1rem;">
+                                    <h3>Overview</h3>
+                                    <p>${help.overview}</p>
+                                    
+                                    <h3>Commands & Features</h3>
+                                    <ul>
+                                        ${Object.entries(help.commands).map(([cmd, desc]) => `<li><strong>${cmd}:</strong> ${desc}</li>`).join('')}
+                                    </ul>
+                                    
+                                    <h3>Capabilities</h3>
+                                    <ul>
+                                        ${help.capabilities.map(cap => `<li>${cap}</li>`).join('')}
+                                    </ul>
+                                    
+                                    <h3>Tips for Better Results</h3>
+                                    <ul>
+                                        ${help.tips.map(tip => `<li>${tip}</li>`).join('')}
+                                    </ul>
+                                    
+                                    <h3>Example Questions</h3>
+                                    <ul>
+                                        ${help.examples.map(ex => `<li>"${ex}"</li>`).join('')}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    showModal(helpContent);
+                }
+            });
+        }
+        
+        function analyzeSecurityThreats() {
+            const token = localStorage.getItem('auth_token') || localStorage.getItem('token') || sessionStorage.getItem('auth_token') || sessionStorage.getItem('token');
+            fetch('/api/ai/analyze-security', {
+                method: 'POST',
+                headers: {
+                    'Authorization': 'Bearer ' + token
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Add AI analysis to chat
+                    const chatContainer = document.getElementById('ai-chat-container');
+                    const welcomeMessage = document.getElementById('ai-welcome-message');
+                    if (welcomeMessage) welcomeMessage.style.display = 'none';
+                    
+                    const analysisMessage = document.createElement('div');
+                    analysisMessage.className = 'ai-message';
+                    analysisMessage.style.cssText = 'margin-bottom: 1rem; padding: 0.75rem; background: rgba(255, 152, 0, 0.2); border-radius: 10px; border-left: 4px solid #FF9800; line-height: 1.6;';
+                    analysisMessage.innerHTML = `<strong style="color: #FF9800;">NAVCIS Security Analysis:</strong><br/>${data.security_analysis}`;
+                    chatContainer.appendChild(analysisMessage);
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                    
+                    showNotification('Security threat analysis completed', 'success');
+                } else {
+                    showNotification('Security analysis failed: ' + data.error, 'error');
+                }
+            })
+            .catch(error => {
+                showNotification('Failed to analyze security threats', 'error');
+            });
+        }
+        
+        function updateAIAnalytics() {
+            document.getElementById('ai-total-interactions').textContent = aiInteractionCount;
+            const successRate = aiInteractionCount > 0 ? Math.round((aiSuccessCount / aiInteractionCount) * 100) : 100;
+            document.getElementById('ai-success-rate').textContent = successRate + '%';
+        }
+        
+        // Enter key to send message
+        document.getElementById('ai-chat-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendAIMessage();
+            }
+        });
+        
+        // Evidence analysis function
+        function analyzeEvidence() {
+            const evidenceId = document.getElementById('evidence-id-ai').value.trim();
+            if (!evidenceId) {
+                showNotification('Please enter an evidence ID', 'warning');
+                return;
+            }
+            
+            const resultContainer = document.getElementById('ai-analysis-result');
+            resultContainer.innerHTML = '<div class="loading-spinner"></div> Analyzing evidence...';
+            
+            const token = localStorage.getItem('auth_token') || localStorage.getItem('token') || sessionStorage.getItem('auth_token') || sessionStorage.getItem('token');
+            fetch(`/api/ai/analyze-evidence/${evidenceId}`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': 'Bearer ' + token
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    resultContainer.innerHTML = `
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon"><i class="fas fa-microscope"></i></div>
+                                <div class="card-title">AI Analysis Results</div>
+                            </div>
+                            <div class="card-content">
+                                <p style="white-space: pre-wrap; line-height: 1.6;">${data.ai_analysis}</p>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    resultContainer.innerHTML = `
+                        <div class="notification notification-error">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Error: ${data.error}
+                        </div>
+                    `;
+                }
+            })
+            .catch(error => {
+                resultContainer.innerHTML = `
+                    <div class="notification notification-error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Failed to analyze evidence. Please try again.
+                    </div>
+                `;
+            });
+        }
+        
+        // Utility functions
+        function clearForm() {
+            document.getElementById('upload-form').reset();
+            const fileUploadArea = document.getElementById('file-upload-area');
+            fileUploadArea.classList.remove('has-file');
+        }
+        
+        function showNotification(message, type = 'info') {
+            const container = document.getElementById('notification-container');
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <i class="notification-icon fas fa-${type === 'success' ? 'check' : type === 'error' ? 'times' : type === 'warning' ? 'exclamation-triangle' : 'info'}"></i>
+                <span>${message}</span>
+            `;
+            
+            container.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    container.removeChild(notification);
+                }, 300);
+            }, 5000);
+        }
+    </script>
+</body>
+</html> 

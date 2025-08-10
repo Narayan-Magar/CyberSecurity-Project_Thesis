@@ -1,0 +1,45 @@
+{
+  "name": "blockchain-evidence-storage",
+  "version": "1.0.0",
+  "description": "Blockchain-Based Secure Digital Evidence Storage System for Kathmandu Valley Cybercrime Investigation",
+  "main": "index.js",
+  "scripts": {
+    "start": "./scripts/start.sh",
+    "stop": "./scripts/stop.sh",
+    "deploy": "./scripts/deploy.sh",
+    "test": "truffle test",
+    "compile": "truffle compile",
+    "migrate": "truffle migrate --reset",
+    "console": "truffle console",
+    "ganache": "ganache-cli --deterministic --accounts 10 --host 0.0.0.0 --port 8545",
+    "backend": "python backend/working_app.py",
+    "dev": "concurrently \"npm run ganache\" \"npm run migrate\" \"npm run backend\"",
+    "health": "curl -s http://localhost:5000/api/health || echo 'Backend not running'"
+  },
+  "keywords": [
+    "blockchain",
+    "evidence",
+    "forensics",
+    "cybercrime",
+    "ethereum",
+    "solidity",
+    "truffle"
+  ],
+  "author": "Kathmandu Valley Cybercrime Unit",
+  "license": "MIT",
+  "dependencies": {
+    "@openzeppelin/contracts": "^4.9.6",
+    "ganache-cli": "^6.12.2",
+    "truffle": "^5.8.1",
+    "web3": "^1.10.0"
+  },
+  "devDependencies": {
+    "@truffle/hdwallet-provider": "^2.1.15",
+    "concurrently": "^8.2.2",
+    "truffle-plugin-verify": "^0.6.3"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  }
+}
